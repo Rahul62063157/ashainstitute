@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function adminDoc() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isActiveAdmin() {
+      return isAuthenticated()
+        && request.auth.token.admin == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && adminDoc().data.disabled != true;
+    }
+
+    function adminRole() {
+      return request.auth.token.role;
+    }
+
+    function isSuperAdmin() {
+      return isActiveAdmin() && adminRole() == 'SUPER_ADMIN';
+    }
+
+    function canManageContent() {
+      return isActiveAdmin() && (adminRole() == 'SUPER_ADMIN' || adminRole() == 'CONTENT_ADMIN');
+    }
+
+    function canManageStudents() {
+      return isActiveAdmin() && (adminRole() == 'SUPER_ADMIN' || adminRole() == 'STUDENT_MANAGER');
+    }
+
+    // Website settings (public read, Content Admin & Super Admin write)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if canManageContent();
+    }
+
+    // Public content collections managed by Super Admin & Content Admin
+    match /banners/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /courses/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /programmingLanguages/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /facilities/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /gallery/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /announcements/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    match /socialLinks/{docId} {
+      allow get: if resource == null || resource.data.published == true || isActiveAdmin();
+      allow list: if resource.data.published == true || isActiveAdmin();
+      allow write: if canManageContent();
+    }
+
+    // Student records:
+    // - Super Admin & Student Manager can manage
+    // - Authenticated student can read only their own profile
+    match /students/{uid} {
+      allow read: if canManageStudents() || (isAuthenticated() && request.auth.uid == uid);
+      allow write: if canManageStudents();
+    }
+
+    // Admission applications:
+    // - No public reads or unrestricted queries
+    // - Public creation happens strictly via Cloud Function
+    // - Super Admin & Student Manager can read/manage
+    // - Authenticated student can read only their own linked application
+    match /applications/{applicationId} {
+      allow read: if canManageStudents() || (
+        isAuthenticated() &&
+        resource.data.studentUid != null &&
+        resource.data.studentUid == request.auth.uid
+      );
+      allow create, update, delete: if canManageStudents();
+    }
+
+    // Certificates:
+    // - Public verification happens strictly via Cloud Function
+    // - Super Admin can read/write
+    match /certificates/{certificateId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    // Student monthly fees & receipts:
+    // - Super Admin & Student Manager can manage
+    // - Authenticated student can read only their own fee records
+    match /studentFees/{feeId} {
+      allow read: if canManageStudents() || (
+        isAuthenticated() &&
+        resource.data.studentUid != null &&
+        resource.data.studentUid == request.auth.uid
+      );
+      allow create, update, delete: if canManageStudents();
+    }
+
+    // Contact messages:
+    // - Public submission happens strictly via Cloud Function
+    // - Super Admin can read/manage
+    match /contactMessages/{messageId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    // Admin registry (managed strictly via Cloud Functions / Admin SDK)
+    match /admins/{adminUid} {
+      allow read: if isSuperAdmin() || (isAuthenticated() && request.auth.uid == adminUid);
+      allow write: if false;
+    }
+
+    // Immutable admin activity logs (written strictly via Cloud Functions)
+    match /activityLogs/{logId} {
+      allow read: if isSuperAdmin();
+      allow write: if false;
+    }
+
+    // Internal sequence counters (Admin SDK only)
+    match /counters/{counterId} {
+      allow read, write: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

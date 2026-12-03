@@ -1,0 +1,14 @@
+{
+  "name": "asha-computer-education-center",
+  "private": true,
+  "description": "ASHA Computer Education Center Public Website, Separate Admin Panel, and Firebase Backend",
+  "scripts": {
+    "serve": "node scripts/dev-server.js",
+    "emulators": "firebase emulators:start --project rahulkumar-7ac70 --only auth,firestore,functions --import=./emulator-data --export-on-exit=./emulator-data",
+    "seed:emulator": "set FIRESTORE_EMULATOR_HOST=127.0.0.1:8080&& set FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099&& node scripts/seed-data.js",
+    "seed:prod": "node scripts/seed-data.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

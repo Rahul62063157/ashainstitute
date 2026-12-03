@@ -1,0 +1,172 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.65rem;
+  color: var(--color-dark);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-bright-gold);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 3rem 0;
+  scroll-margin-top: var(--header-height);
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 2.25rem 0;
+  }
+}
+
+.section-cream {
+  background-color: var(--color-cream);
+}
+
+.section-crimson {
+  background: linear-gradient(135deg, var(--color-dark-red) 0%, var(--color-primary-red) 100%);
+  color: var(--color-white);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 1.85rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-red);
+  background: var(--color-soft-gold);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.section-crimson .section-eyebrow {
+  color: var(--color-bright-gold);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(244, 197, 66, 0.35);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  color: var(--color-dark);
+  margin-bottom: 0.75rem;
+}
+
+.section-crimson .section-title {
+  color: var(--color-white);
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.02rem;
+  margin-bottom: 0;
+}
+
+.section-crimson .section-subtitle {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gold-divider {
+  width: 68px;
+  height: 3.5px;
+  margin: 0.85rem auto 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary-red), var(--color-golden), var(--color-bright-gold));
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

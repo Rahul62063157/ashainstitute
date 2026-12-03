@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B0E14"/>
+      <stop offset="100%" stop-color="#B5121B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#g3)"/>
+  <rect x="40" y="40" width="720" height="440" rx="20" fill="#FFF8E8" fill-opacity="0.08" stroke="#F4C542" stroke-width="3"/>
+  <g transform="translate(230,130)" fill="none" stroke="#F4C542" stroke-width="4">
+    <circle cx="170" cy="80" r="56"/>
+    <path d="M70 230 C70 175 270 175 270 230"/>
+    <path d="M150 75 L168 92 L202 58" stroke-width="5"/>
+  </g>
+  <text x="400" y="445" text-anchor="middle" fill="#FFF8E8" font-family="sans-serif" font-size="24" font-weight="bold">Guided Student Mentorship &amp; Assessments</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ASHA Computer Education Center">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B5121B"/>
+      <stop offset="100%" stop-color="#7A1017"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4C542"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+  <path d="M32 14L17 48h6.4l3.1-7.4h11l3.1 7.4H47L32 14zm-3.2 21.2L32 27.3l3.2 7.9h-6.4z" fill="url(#gold)"/>
+</svg>

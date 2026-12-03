@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Student Admission | ASHA Computer Education Center</title>
+  <meta name="description" content="Apply online for ADCA, DCA, Tally Prime, Hindi & English Typing, Web Designing, and Programming courses at ASHA Computer Education Center, Tajpur." />
+  <meta name="theme-color" content="#B5121B" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <div id="setup-banner-mount"></div>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-gold" style="margin-bottom:0.6rem;">Admissions Open</span>
+        <h1>Online Student Registration</h1>
+        <p>Submit your admission application online and receive your unique ASHA Application Number instantly.</p>
+      </div>
+    </section>
+
+    <section class="subpage-wrap section-cream">
+      <div class="container">
+        <div class="admission-layout admission-layout--horizontal">
+          <div class="admission-info-strip">
+            <div class="admission-strip-steps">
+              <div class="admission-step">
+                <span class="step-num">1</span>
+                <span>Fill student, contact &amp; course details below.</span>
+              </div>
+              <div class="admission-step">
+                <span class="step-num">2</span>
+                <span>Get instant <strong>ASHA-YYYY-XXXX</strong> Application No.</span>
+              </div>
+              <div class="admission-step">
+                <span class="step-num">3</span>
+                <span>Track status anytime on <a href="status.html" style="color:var(--color-bright-gold);text-decoration:underline;">Application Status</a>.</span>
+              </div>
+            </div>
+            <div class="admission-strip-actions">
+              <a href="status.html" class="btn btn-sm btn-gold">Check Application Status</a>
+              <a id="adm-help-phone-link" href="tel:+919525969744" class="btn btn-sm btn-outline-light">Help: 9525969744</a>
+            </div>
+          </div>
+
+          <div class="form-panel form-panel--compact">
+            <div id="admission-alert" class="hidden"></div>
+            <form id="admission-form" novalidate>
+              <div class="form-grid form-grid-4">
+                <div class="form-group">
+                  <label class="form-label" for="adm-full-name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="adm-full-name" class="form-control" placeholder="Student full name" required />
+                  <span id="adm-full-name-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-father-name">Father's Name <span class="req">*</span></label>
+                  <input type="text" id="adm-father-name" class="form-control" placeholder="Father's name" required />
+                  <span id="adm-father-name-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-mother-name">Mother's Name (Optional)</label>
+                  <input type="text" id="adm-mother-name" class="form-control" placeholder="Mother's name" />
+                  <span id="adm-mother-name-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-mobile">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="adm-mobile" class="form-control" placeholder="10-digit mobile" inputmode="numeric" required />
+                  <span id="adm-mobile-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-whatsapp">WhatsApp Number</label>
+                  <input type="tel" id="adm-whatsapp" class="form-control" placeholder="10-digit WhatsApp" inputmode="numeric" />
+                  <span id="adm-whatsapp-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-email">Email (Optional)</label>
+                  <input type="email" id="adm-email" class="form-control" placeholder="student@example.com" />
+                  <span id="adm-email-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-dob">Date of Birth</label>
+                  <input type="date" id="adm-dob" class="form-control" />
+                  <span id="adm-dob-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-gender">Gender</label>
+                  <select id="adm-gender" class="form-control">
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span id="adm-gender-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="admission-course">Select Course <span class="req">*</span></label>
+                  <select id="admission-course" class="form-control" required>
+                    <option value="">Loading courses...</option>
+                  </select>
+                  <span id="admission-course-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adm-qualification">Qualification <span class="req">*</span></label>
+                  <input type="text" id="adm-qualification" class="form-control" placeholder="e.g., 10th, 12th, Graduate" required />
+                  <span id="adm-qualification-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group span-2">
+                  <label class="form-label" for="adm-address">Full Address <span class="req">*</span></label>
+                  <input type="text" id="adm-address" class="form-control" placeholder="Village/Mohalla, Post, District, PIN Code" required />
+                  <span id="adm-address-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group span-3">
+                  <label class="form-label" for="adm-message">Additional Note / Preferred Batch Timing (Optional)</label>
+                  <input type="text" id="adm-message" class="form-control" placeholder="e.g., Morning batch 8 AM or questions" />
+                  <span id="adm-message-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group" style="justify-content:flex-end;">
+                  <button type="submit" id="admission-submit-btn" class="btn btn-primary" style="width:100%;min-height:42px;">
+                    Submit Admission Application
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/admission-page.js"></script>
+</body>
+</html>

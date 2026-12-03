@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5A0B10"/>
+      <stop offset="100%" stop-color="#8C131B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#g2)"/>
+  <rect x="40" y="40" width="720" height="440" rx="20" fill="#FFF8E8" fill-opacity="0.08" stroke="#D4AF37" stroke-width="3"/>
+  <g transform="translate(250,120)" fill="none" stroke="#F4C542" stroke-width="4">
+    <path d="M150 20 L290 85 L150 150 L10 85 Z"/>
+    <path d="M60 110 L60 190 C60 220 240 220 240 190 L240 110"/>
+    <line x1="290" y1="85" x2="290" y2="175"/>
+  </g>
+  <text x="400" y="445" text-anchor="middle" fill="#FFF8E8" font-family="sans-serif" font-size="24" font-weight="bold">ISO 9001:2015 Certified Training Classroom</text>
+</svg>

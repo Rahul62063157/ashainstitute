@@ -1,0 +1,16 @@
+{
+  "name": "ASHA Computer Education Center",
+  "short_name": "ASHA Computer",
+  "description": "Learn computer applications, programming, typing, web designing and practical digital skills at ASHA Computer Education Center, Tajpur, Samastipur, Bihar.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFF8E8",
+  "theme_color": "#B5121B",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

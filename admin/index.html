@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | ASHA Computer Education Center</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#7A1017" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Initial Session Check Loader (prevents login screen flash) -->
+  <div id="auth-loading-view" class="login-shell">
+    <div class="login-card" style="text-align:center;max-width:360px;">
+      <img src="favicon.svg" alt="ASHA Admin" style="width:52px;height:52px;margin:0 auto 0.9rem;border-radius:10px;" />
+      <h2 style="margin:0 0 0.35rem;font-size:1.05rem;color:var(--dark-red);">ASHA ADMIN PANEL</h2>
+      <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Verifying administrator session...</p>
+    </div>
+  </div>
+
+  <!-- Admin Login Gate -->
+  <section id="login-view" class="login-shell hidden">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="favicon.svg" alt="ASHA Admin Shield" />
+        <div>
+          <h1>ASHA COMPUTER EDUCATION CENTER</h1>
+          <p>Secure Administrator Portal</p>
+        </div>
+      </div>
+
+      <div id="admin-setup-notice" class="alert alert-warning hidden">
+        <strong>Setup Required:</strong> Configure your Firebase Web App credentials in
+        <code>admin/js/firebase-config.js</code> and create your Super Admin using
+        <code>scripts/create-super-admin.js</code>.
+      </div>
+
+      <div id="login-alert" class="hidden"></div>
+
+      <form id="admin-login-form" class="form-grid" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adm-email">Administrator Email</label>
+          <input id="adm-email" type="email" class="form-control" placeholder="admin@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adm-password">Password</label>
+          <input id="adm-password" type="password" class="form-control" placeholder="Enter your password" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" id="adm-login-btn" class="btn btn-primary" style="width:100%;padding:0.75rem;">
+            Sign In to Admin Panel
+          </button>
+        </div>
+        <div style="text-align:right;">
+          <button type="button" id="admin-forgot-btn" style="background:none;border:0;color:var(--primary-red);font-weight:700;cursor:pointer;">
+            Forgot Password?
+          </button>
+        </div>
+      </form>
+
+      <form id="admin-reset-form" class="form-grid hidden" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="adm-reset-email">Registered Administrator Email</label>
+          <input id="adm-reset-email" type="email" class="form-control" placeholder="admin@example.com" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" id="adm-reset-btn" class="btn btn-primary" style="width:100%;">
+            Send Password Reset Link
+          </button>
+        </div>
+        <div>
+          <button type="button" id="admin-back-login-btn" style="background:none;border:0;color:var(--primary-red);font-weight:700;cursor:pointer;">
+            &larr; Back to Login
+          </button>
+        </div>
+      </form>
+
+      <p style="margin:1.25rem 0 0;font-size:0.78rem;color:var(--text-muted);text-align:center;">
+        Protected by Firebase Authentication &amp; Role-Based Custom Claims.
+      </p>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Shell -->
+  <div id="admin-app-view" class="admin-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="admin-sidebar" class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <img src="favicon.svg" alt="ASHA Admin" />
+        <div>
+          <div class="sidebar-title">ASHA ADMIN PANEL</div>
+          <div class="sidebar-subtitle">Tajpur, Samastipur</div>
+        </div>
+      </div>
+      <nav id="admin-sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="menu-toggle" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1 id="admin-page-title" class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <a id="open-public-site-link" href="../public/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">View Website</a>
+          <span id="admin-user-pill" class="admin-user-pill">Administrator</span>
+        </div>
+      </header>
+
+      <main id="admin-content-area" class="content-area"></main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div id="admin-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div id="admin-modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="admin-modal-title">Modal</h3>
+        <button type="button" id="admin-modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="admin-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | ASHA Computer Education Center</title>
+  <meta name="theme-color" content="#B5121B" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+  <main class="section">
+    <div class="container">
+      <div class="empty-state" style="max-width:620px;margin:2rem auto;">
+        <span class="badge badge-gold" style="margin-bottom:0.75rem;">404</span>
+        <h1 style="font-family:var(--font-serif);color:var(--color-primary-red);">Page Not Found</h1>
+        <p>The page you requested could not be found. Use the links below to return to our website.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-top:1.2rem;">
+          <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+          <a href="verify.html" class="btn btn-outline-red">Certificate Verification</a>
+          <a href="status.html" class="btn btn-outline-red">Application Status</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module">
+    import { initSharedLayout } from "./js/layout.js";
+    document.addEventListener("DOMContentLoaded", () => initSharedLayout(""));
+  </script>
+</body>
+</html>

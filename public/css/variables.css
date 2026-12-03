@@ -1,0 +1,51 @@
+:root {
+  /* Core Red + Golden Brand Palette */
+  --color-primary-red: #B5121B;
+  --color-dark-red: #7A1017;
+  --color-deep-crimson: #5A0B10;
+  --color-golden: #D4AF37;
+  --color-bright-gold: #F4C542;
+  --color-soft-gold: #FBF1CF;
+  --color-white: #FFFFFF;
+  --color-cream: #FFF8E8;
+  --color-cream-alt: #FDF3DC;
+  --color-dark: #222222;
+  --color-text: #2D2A26;
+  --color-text-muted: #5C564E;
+  --color-border: #EADDC4;
+  --color-border-light: #F3EAD8;
+
+  /* Semantic Status Colors */
+  --color-success: #157347;
+  --color-success-bg: #E9F7EF;
+  --color-warning: #996500;
+  --color-warning-bg: #FFF5D6;
+  --color-danger: #B5121B;
+  --color-danger-bg: #FDECEC;
+  --color-info: #0C5460;
+  --color-info-bg: #E8F4F8;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #1DA851;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --header-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(122, 16, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(122, 16, 23, 0.10);
+  --shadow-lg: 0 16px 40px rgba(34, 34, 34, 0.14);
+  --shadow-gold: 0 6px 20px rgba(212, 175, 55, 0.25);
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+  --transition-base: 260ms ease;
+}

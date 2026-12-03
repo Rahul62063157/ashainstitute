@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Status Check | ASHA Computer Education Center</title>
+  <meta name="description" content="Check your online admission application status at ASHA Computer Education Center using your Application Number and Registered Mobile Number." />
+  <meta name="theme-color" content="#B5121B" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <div id="setup-banner-mount"></div>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-gold" style="margin-bottom:0.6rem;">Admissions Portal</span>
+        <h1>Application Status Check</h1>
+        <p>Enter your official Application Number and Registered Mobile Number to check your admission status securely.</p>
+      </div>
+    </section>
+
+    <section class="subpage-wrap">
+      <div class="container">
+        <div class="narrow-card form-panel">
+          <div id="status-alert" class="hidden"></div>
+          <form id="status-check-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="status-app-number">Application Number <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="status-app-number"
+                  class="form-control"
+                  placeholder="e.g., ASHA-2026-0001"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="status-mobile">Registered Mobile Number <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="status-mobile"
+                  class="form-control"
+                  placeholder="10-digit registered mobile number"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <button type="submit" id="status-submit-btn" class="btn btn-primary btn-lg">
+                  Check Application Status
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div id="status-result"></div>
+
+          <p style="margin-top:1.25rem;margin-bottom:0;font-size:0.86rem;color:var(--color-text-muted);">
+            Need to submit a new application? <a href="admission.html" style="color:var(--color-primary-red);font-weight:700;">Apply for Admission here</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/status-page.js"></script>
+</body>
+</html>
